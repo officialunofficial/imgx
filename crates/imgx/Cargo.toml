@@ -23,9 +23,9 @@ imgx-vips = { path = "../imgx-vips", version = "0.1.13" }
 tracing = "0.1"
 thiserror = "2"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "signal", "sync"] }
-lru = "0.18"
-parking_lot = "0.12"
-rusty-s3 = "0.10"
+lru = "0.19"
+parking_lot = "0.13"
+rusty-s3 = "0.12"
 reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
 url = "2"
 axum = "0.8"
@@ -34,18 +34,18 @@ tower-http = { version = "0.7", features = ["trace"] }
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 xxhash-rust = { version = "0.8", features = ["xxh3"] }
 serde_json = "1"
-metrics = { version = "0.24.6", default-features = false }
+metrics = { version = "0.25.1", default-features = false }
 # Default features pull in an http-listener that spins up its own
 # scrape server on a second port -- unwanted, /metrics is served
 # through our existing axum router below. `default-features = false`
 # leaves just PrometheusBuilder/PrometheusHandle::render().
-metrics-exporter-prometheus = { version = "0.18.3", default-features = false }
+metrics-exporter-prometheus = { version = "0.19.0", default-features = false }
 
 [target.'cfg(not(target_env = "msvc"))'.dependencies]
 tikv-jemallocator = "0.7"
 
 [dev-dependencies]
 sha2 = "0.11"
-jiff = "0.2"
+jiff = "1.0"
 wiremock = "0.6.5"
 
