@@ -1,6 +1,6 @@
 # CI and release use the same signed packages from the pinned Alpine branch.
 # See test/fixtures/golden/README.md for the codec versions and release checks.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS codecs
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS codecs
 
 # vips-heif loads libheif's codec plugins at runtime. Keep the AOM
 # encoder for AVIF output and libde265 for HEIC input.
